@@ -26,7 +26,14 @@ describe('decode', () => {
   });
 
   test('ignores stray zero-width characters outside recognized frames', () => {
-    expect(decode(`A${ZWSP}${ZWNJ}${ZWJ}B`).text).toBe('AB');
+    expect(decode(`A${ZWSP}${ZWNJ}${ZWJ}B`)).toEqual({
+      text: 'AB',
+      segments: [{ text: 'AB', isSecret: false }],
+    });
+  });
+
+  test('throws when encoded input is not a string', () => {
+    expect(() => decode(123 as any)).toThrow(new DecodeError('Encoded value must be a string'));
   });
 
   test('throws when frame is missing tail delimiter', () => {
