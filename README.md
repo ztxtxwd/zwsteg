@@ -32,7 +32,7 @@ console.log(result.segments);
 // ]
 ```
 
-`decode()` ignores ZWJ, ZWNJ, and ZWSP characters that are not part of a valid zwsteg frame, so stray zero-width characters are stripped from the decoded text.
+`decode()` strips stray `ZWJ`, `ZWNJ`, and `ZWSP` characters that appear outside frame heads. If the input starts a zwsteg frame head but the frame is malformed, `decode()` throws `DecodeError`.
 
 ## Marked Text
 

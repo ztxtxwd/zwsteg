@@ -36,4 +36,10 @@ describe('encode', () => {
       'Fragment text must be a non-empty string',
     );
   });
+
+  test('rejects malformed fragment objects with EncodeError', () => {
+    expect(() => encode('cover', [null as any])).toThrow(
+      new EncodeError('Fragment must be an object'),
+    );
+  });
 });

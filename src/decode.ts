@@ -78,6 +78,10 @@ export function decode(encoded: string): DecodeResult {
 
   pushPlainSegment(segments, plainBuffer);
 
+  if (segments.length === 0) {
+    segments.push({ text: '', isSecret: false });
+  }
+
   return {
     text: segments.map((segment) => segment.text).join(''),
     segments,

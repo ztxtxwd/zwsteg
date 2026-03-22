@@ -4,6 +4,13 @@ import { DecodeError } from '../src/errors';
 import { HEAD, TAIL, ZWJ, ZWNJ, ZWSP, buildFrame } from '../src/protocol';
 
 describe('decode', () => {
+  test('returns a single empty plain segment for empty input', () => {
+    expect(decode('')).toEqual({
+      text: '',
+      segments: [{ text: '', isSecret: false }],
+    });
+  });
+
   test('returns plain text as a single non-secret segment', () => {
     expect(decode('明文')).toEqual({
       text: '明文',
@@ -29,6 +36,13 @@ describe('decode', () => {
     expect(decode(`A${ZWSP}${ZWNJ}${ZWJ}B`)).toEqual({
       text: 'AB',
       segments: [{ text: 'AB', isSecret: false }],
+    });
+  });
+
+  test('returns a single empty plain segment when only stray zero-width characters remain', () => {
+    expect(decode(`${ZWSP}${ZWNJ}${ZWJ}`)).toEqual({
+      text: '',
+      segments: [{ text: '', isSecret: false }],
     });
   });
 

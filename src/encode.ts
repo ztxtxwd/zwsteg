@@ -4,6 +4,10 @@ import type { Fragment } from './types';
 import { toChars } from './unicode';
 
 function assertValidFragment(fragment: Fragment): void {
+  if (fragment === null || typeof fragment !== 'object') {
+    throw new EncodeError('Fragment must be an object');
+  }
+
   if (!Number.isInteger(fragment.pos) || fragment.pos < 0) {
     throw new EncodeError('Fragment pos must be a non-negative integer');
   }
