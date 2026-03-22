@@ -4,14 +4,18 @@ import type { Fragment, MarkOptions, ParseResult } from './types';
 import { charCount } from './unicode';
 
 function getMarkTokens(options: MarkOptions): { open: string; close: string } {
+  if (options === null || typeof options !== 'object') {
+    throw new ParseError('Mark options must be an object');
+  }
+
   const open = options.open ?? '{{';
   const close = options.close ?? '}}';
 
-  if (open.length === 0) {
+  if (typeof open !== 'string' || open.length === 0) {
     throw new ParseError('Open mark must be a non-empty string');
   }
 
-  if (close.length === 0) {
+  if (typeof close !== 'string' || close.length === 0) {
     throw new ParseError('Close mark must be a non-empty string');
   }
 

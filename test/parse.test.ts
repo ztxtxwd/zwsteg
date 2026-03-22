@@ -18,6 +18,13 @@ describe('parseMarked', () => {
     });
   });
 
+  test('counts fragment position by unicode code point', () => {
+    expect(parseMarked('😀{{X}}Z')).toEqual({
+      cover: '😀Z',
+      fragments: [{ pos: 1, text: 'X' }],
+    });
+  });
+
   test('throws on empty secret between marks', () => {
     expect(() => parseMarked('A{{}}B')).toThrow(new ParseError('Empty secret between marks'));
   });
@@ -33,6 +40,34 @@ describe('parseMarked', () => {
   test('throws when open mark is empty', () => {
     expect(() => parseMarked('A<<X>>B', { open: '', close: '>>' })).toThrow(
       'Open mark must be a non-empty string',
+    );
+  });
+
+  test('throws when close mark is empty', () => {
+    expect(() => parseMarked('A<<X>>B', { open: '<<', close: '' })).toThrow(
+      'Close mark must be a non-empty string',
+    );
+  });
+
+  test('throws when marked input is not a string', () => {
+    expect(() => parseMarked(123 as any)).toThrow(new ParseError('Marked text must be a string'));
+  });
+
+  test('throws parse error when options is null', () => {
+    expect(() => parseMarked('A{{x}}B', null as any)).toThrow(
+      new ParseError('Mark options must be an object'),
+    );
+  });
+
+  test('throws when open mark is not a string', () => {
+    expect(() => parseMarked('A<<X>>B', { open: 1 as any, close: '>>' })).toThrow(
+      new ParseError('Open mark must be a non-empty string'),
+    );
+  });
+
+  test('throws when close mark is not a string', () => {
+    expect(() => parseMarked('A<<X>>B', { open: '<<', close: 1 as any })).toThrow(
+      new ParseError('Close mark must be a non-empty string'),
     );
   });
 });
