@@ -16,7 +16,7 @@ npm install zwsteg
 import { decode, encode } from 'zwsteg';
 
 const encoded = encode('Hello world', [
-  { pos: 5, text: ' secret ' },
+  { pos: 6, text: 'secret ' },
 ]);
 
 const result = decode(encoded);
@@ -26,11 +26,13 @@ console.log(result.text);
 
 console.log(result.segments);
 // [
-//   { text: "Hello", isSecret: false },
-//   { text: " secret ", isSecret: true },
-//   { text: " world", isSecret: false }
+//   { text: "Hello ", isSecret: false },
+//   { text: "secret ", isSecret: true },
+//   { text: "world", isSecret: false }
 // ]
 ```
+
+`decode()` ignores ZWJ, ZWNJ, and ZWSP characters that are not part of a valid zwsteg frame, so stray zero-width characters are stripped from the decoded text.
 
 ## Marked Text
 
@@ -63,6 +65,8 @@ console.log(encoded);
 - `decode(encoded)`
 - `parseMarked(marked, options?)`
 - `encodeMarked(marked, options?)`
+
+`encode()` requires at least one secret fragment. `encodeMarked()` also throws when the marked input does not contain at least one secret.
 
 ## Unicode Notes
 
